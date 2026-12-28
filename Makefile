@@ -42,3 +42,7 @@ research:
 	$(MAKE) index verify
 probe:
 	sh analysis/diagnostic/build.sh "$(GX_ROOT)" "$(CURDIR)/build/probe"
+
+.PHONY: pages
+pages:
+	$(PYTHON) site/build.py

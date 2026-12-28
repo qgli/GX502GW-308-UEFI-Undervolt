@@ -1,0 +1,131 @@
+{
+  "zh": {
+    "intro": "在 Windows 启动前调整 CPU 核心和缓存的电压偏移。无需 Intel XTU，WSL2、Hyper-V 和 VT-d 可保持启用。",
+    "readme": "使用说明",
+    "preview": "档位预览",
+    "sim": "点选档位查看示意，不会改动电脑。",
+    "slots": [
+      "原始电压",
+      "轻度降压",
+      "日常降压",
+      "深度降压"
+    ],
+    "hint": "↑ ↓   选档　　 Enter   启动并保存　　 0 / Esc   原压　　 I   锁项　　 P   功耗限制　　 V   引导校验　　 F8   启动设备　　 F12   进 BIOS",
+    "warn": "仅支持 GX502GW.308。升级到 310 或 312 后可能无法降回 308。旧固件可能缺少安全更新，请勿强制降级。",
+    "turbo": "启用 Hyper-V 时，任务管理器可能漏报睿频。请用 HWiNFO 或性能监视器核对。",
+    "guide": "使用说明",
+    "download": "下载源码",
+    "issue": "反馈问题",
+    "faq": [
+      [
+        "我的机器可以用吗？",
+        "先确认主板为 GX502GW，BIOS 为 308，处理器为 i7-9750H。当前只支持内置 NVMe 上的特定 EFI 分区布局。用只读脚本检查，不要为了适配而分区或刷机。",
+        "查看检查脚本"
+      ],
+      [
+        "需要哪些组件？",
+        "提供源码和独立只读检测工具的构建方法。原版 308 从微软下载，用于提取启动图。实际启动程序需要绑定自己的系统分区和 Windows 引导器。",
+        "获取原版 308 和构建工具"
+      ],
+      [
+        "如何恢复原压？",
+        "开机菜单出现后，10 秒内按 0，再按 Enter 保存。若出现红色停止警告，请完全关机后再开机。始终保留独立的 Windows Boot Manager。",
+        "构建和恢复指南"
+      ]
+    ],
+    "offset": "处理器电压偏移",
+    "profile": "选择启动档位",
+    "domains": "核心   +   缓存",
+    "paused": "倒计时已暂停",
+    "manager": "Windows 启动管理器",
+    "search": "固件检索",
+    "about": "在项目根目录运行 make research，打开 analysis/index.html。可按名称、偏移量或 GUID 检索 308 的 217 个表单、5,713 个问题项和 329 个模块。脚本可直接读取 analysis/forms.jsonl。菜单中存在某个选项，不能证明它在本机可见或生效。",
+    "research": "固件分析指南 ↗"
+  },
+  "en": {
+    "intro": "Set a CPU core and cache voltage offset before Windows starts. Intel XTU is not required. WSL2, Hyper-V and VT-d can stay enabled.",
+    "readme": "Read the guide",
+    "preview": "Profile preview",
+    "sim": "Select a setting to preview it here only.",
+    "slots": [
+      "Stock",
+      "Light",
+      "Daily",
+      "Deep"
+    ],
+    "hint": "↑ ↓   Select       Enter   Save & boot       0 / Esc   Stock       I   Locks       P   Limits       V   Verify       F8   Boot device       F12   BIOS",
+    "warn": "GX502GW.308 only. Updating to 310 or 312 may prevent a return to 308. Older firmware can lack security fixes. Never force a downgrade.",
+    "turbo": "With Hyper-V enabled, Task Manager may miss Turbo Boost. Check HWiNFO or Performance Monitor.",
+    "guide": "User guide",
+    "download": "Source ZIP",
+    "issue": "Report an issue",
+    "faq": [
+      [
+        "Is my laptop supported?",
+        "Check for a GX502GW board, BIOS 308 and an i7-9750H. Only one internal NVMe EFI partition layout is supported. Use the read-only check. Do not repartition or flash your machine to fit.",
+        "Check compatibility"
+      ],
+      [
+        "What do I need to build it?",
+        "The repository includes source for the menu and a read-only probe. The original 308 package from Microsoft supplies the boot art. A personal build checks your own system partition and Windows loader.",
+        "Get 308 and build tools"
+      ],
+      [
+        "How do I return to stock?",
+        "Press 0 then Enter during the 10-second countdown. If you see a red stop warning, power off completely before restarting. Keep the original Windows Boot Manager available independently.",
+        "Build and recovery notes"
+      ]
+    ],
+    "offset": "CPU voltage offset",
+    "profile": "Boot profile",
+    "domains": "CORE   +   CACHE",
+    "paused": "Countdown paused",
+    "manager": "Windows Boot Manager",
+    "search": "Firmware search",
+    "about": "Run make research in the repository root and open analysis/index.html. Search 217 forms, 5,713 questions and 329 modules in BIOS 308 by name, offset or GUID. Scripts can read analysis/forms.jsonl. A listed option may be hidden or inactive.",
+    "research": "Firmware research guide ↗"
+  },
+  "ja": {
+    "intro": "Windows の起動前に CPU コアとキャッシュの電圧を調整します。Intel XTU は不要で、WSL2、Hyper-V、VT-d は有効のまま使えます。",
+    "readme": "使い方を見る",
+    "preview": "設定のプレビュー",
+    "sim": "表示のみで、実機の設定は変わりません。",
+    "slots": [
+      "定格",
+      "軽め",
+      "常用",
+      "最大"
+    ],
+    "hint": "↑ ↓   選択　　 Enter   保存して起動　　 0 / Esc   定格　　 I   ロック　　 P   電力制限　　 V   検証　　 F8   デバイス　　 F12   BIOS",
+    "warn": "GX502GW.308 専用です。310 や 312 への更新後は 308 に戻せない可能性があります。旧版には未適用のセキュリティ修正があります。強制的な書き戻しは避けてください。",
+    "turbo": "Hyper-V が有効な場合、タスク マネージャーがターボ動作を反映しないことがあります。HWiNFO などで確認してください。",
+    "guide": "使い方",
+    "download": "ソース ZIP",
+    "issue": "問題を報告",
+    "faq": [
+      [
+        "対応機種の確認方法は？",
+        "基板が GX502GW、BIOS が 308、CPU が i7-9750H であることを確認します。内蔵 NVMe の特定の構成にのみ対応します。読み取り専用の確認ツールを使用し、導入のためにパーティションや BIOS を変更しないでください。",
+        "確認スクリプト"
+      ],
+      [
+        "必要なものは？",
+        "メニューと読み取り専用ツールのソースを提供しています。起動画像は Microsoft が配布する純正 308 から取得します。実機用には、ご自身のシステムパーティションと Windows 起動ファイルが必要です。",
+        "純正 308 とツール"
+      ],
+      [
+        "定格に戻すには？",
+        "起動時の 10 秒間に 0、Enter の順に押します。赤い警告で停止した場合は一度完全に電源を切ってください。標準の Windows Boot Manager から起動できる状態を保ってください。",
+        "ビルドと復旧"
+      ]
+    ],
+    "offset": "CPU 電圧オフセット",
+    "profile": "起動プロファイル",
+    "domains": "コア   +   キャッシュ",
+    "paused": "カウントダウン停止中",
+    "manager": "Windows ブート マネージャー",
+    "search": "ファームウェア検索",
+    "about": "プロジェクト直下で make research を実行し、analysis/index.html を開きます。BIOS 308 の 217 フォーム、5,713 項目、329 モジュールを名前、オフセット、GUID で検索できます。スクリプトからは analysis/forms.jsonl を利用できます。項目があっても表示や動作は保証されません。",
+    "research": "解析ガイド ↗"
+  }
+}
