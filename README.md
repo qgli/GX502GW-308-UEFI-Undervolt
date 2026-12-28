@@ -10,6 +10,15 @@
 >
 > **308 をお使いの方へ。更新後に 308 へ戻せない可能性があります。** 対象は GX502GW の BIOS 308 のみです。旧版を使い続ける場合はセキュリティ更新との兼ね合いもご検討ください。
 
+> [!IMPORTANT]
+> **已知显示问题 · 任务管理器可能看不到睿频。** 在参考机上，任务管理器的 CPU 速度看起来停在基础频率附近，同一负载下 HWiNFO 和 Armoury Crate 仍显示睿频。仅凭任务管理器无法判断睿频是否失效。尚未证实该现象由降压引起。
+>
+> **Known issue · Task Manager may miss Turbo Boost.** Compare the same workload in HWiNFO or Performance Monitor. This observation alone does not establish a loss of boost or a GXBoot regression.
+>
+> **既知の表示問題** · タスク マネージャーにターボ時のクロックが表示されない場合があります。同じ負荷で HWiNFO などの値も確認してください。
+>
+> [Microsoft guidance / 微软说明](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/task-manager-shows-incorrect-cpu-speed) · [Check actual clocks / 核对方法](docs/VALIDATION.md#turbo-boost)
+
 **ASUS ROG Zephyrus S GX502GW · BIOS GX502GW.308 only · Intel Core i7-9750H**
 
 A pre-OS voltage-offset menu with English, Simplified Chinese and Japanese UI, a separate read-only diagnostic, and a searchable firmware research toolkit. The menu identifies the machine, checks the firmware and loader, verifies Core and Cache offsets, then hands off to Windows Boot Manager.

@@ -14,3 +14,16 @@
 英文为默认。L 循环切换，不保存语言。主页面、I、P、V、F8、F12 正常提示和 T 提供三语。英文本身可用 UEFI 控制台，中文和日语的 T 使用图形输出绘制简洁文本，避免依赖固件字库。无 GOP 时仅提供英语。早期诊断、异常停机、救援信息等保留英文。主板型号、产品名称、单位、寄存器缩写和 EFI 路径保留原样。设备卷标沿用 ASCII 显示限制。
 
 图形用例使用模拟数字，截图不代表任何真实机器的功耗、温度或锁值。F12 验证固件界面路径，实际跳转前文案可能很短。1.5.2 保留 1.5.1 的 CPU 事务、固件清单、Windows 目标检查和 BGRT 实现。没有新机型硬件测试。
+
+## Turbo Boost
+
+**Known Windows display issue · 任务管理器可能漏报睿频 · ターボ時の周波数表示**
+
+On the reference laptop, HWiNFO and Armoury Crate reported boost clocks while Task Manager appeared to show only base speed. Microsoft documents a [frequency reporting issue when Hyper-V is enabled](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/task-manager-shows-incorrect-cpu-speed). The observation on this laptop is consistent with that issue. It does not establish a cause or prove that undervolting disabled Turbo Boost.
+
+1. 接通电源，保持同一电源计划、风扇设置和负载。先核对 Windows 电源计划中是否设有处理器最大频率上限。
+2. 在同一段有持续 CPU 活动的时间内，查看 [HWiNFO](https://www.hwinfo.com/download/) 的 Core Clocks 和 Core Effective Clocks，并对照 Armoury Crate。轻载或休眠核心的平均有效频率可能很低。
+3. 已启用 Hyper-V 且有相应计数器时，可按微软建议运行 perfmon.exe，添加 **\Hyper-V Hypervisor Logical Processor\Frequency** 并选择活动逻辑处理器。非英文系统的计数器名可能已本地化。
+4. 如果多个工具同时显示受限，再核对温度、功耗限制和频率上限。可在相同条件下选择 0 mV 复测。请勿仅因任务管理器的读数而禁用 WSL2、关闭系统防护或重新刷写固件。
+
+This project does not patch Windows Task Manager. The firmware menu cannot control how Windows samples CPU speed.
