@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GXBoot · 固件索引</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;background:#0e0e10;color:#f4f4f6;font:16px/1.65 system-ui,sans-serif;padding:36px 5%}h1{font-size:clamp(28px,5vw,48px);margin:6px 0;letter-spacing:-.04em}p,small{color:#aaaab3}a{color:#ff8791;text-decoration:none;margin-right:18px}a:hover{text-decoration:underline}header{font:700 14px monospace;letter-spacing:.15em;border-left:5px solid #ff3046;padding-left:12px}section{position:sticky;top:0;background:#0e0e10;padding:15px 0;display:flex;flex-wrap:wrap;gap:9px}input,select,button{color:inherit;font:inherit;background:#1a1a1d;border:1px solid #414145;border-radius:7px;padding:9px 13px}button,summary,select{cursor:pointer}button:hover,input:focus{border-color:#ff3046}input{flex:1;min-width:210px}details{border-bottom:1px solid #303035;padding:13px 0}summary{overflow-wrap:anywhere}summary small{display:block;margin-left:20px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#19191c;padding:15px;color:#d1d1da}strong{color:#ff7784}nav{padding:12px 0}#status{margin:12px 0}#next{margin:20px 0}code{color:#ddd}
+</style>
+<header>GXBOOT &nbsp; / &nbsp; GX502GW</header>
+<h1>固件研究索引</h1>
+<p>检索 GX502GW 308 菜单和 329 个模块。展开查看原文、行号和文件。条件表达式请回到原始 IFR 核对。菜单存在不代表可见或生效。</p>
+<nav><a href="Setup-308-IFR.txt">原始 IFR</a><a href="308-reference.tsv">模块表</a><a href="forms.jsonl">JSONL</a></nav>
+<section><input id="q" placeholder="关键词、GUID、0x78C、PL1…" aria-label="搜索"><select id="ver" aria-label="版本"><option selected>308</option></select><select id="kind" aria-label="类型"><option value="">全部类型</option><option value="Form">表单</option><option value="Q">问题项</option><option value="Module">模块</option></select></section>
+<div id="chips"></div><p id="status" aria-live="polite"></p><main></main><button id="next">再显示 60 条</button>
+<script>
+const rows=/*DATA*/;
+const el=id=>document.getElementById(id), input=el('q'), ver=el('ver'),kind=el('kind'),main=document.querySelector('main');
+function add(p,t,s){let a=document.createElement(t);a.textContent=s;p.append(a);return a}
+const keys=rows.map(r=>r.join(' ').toLowerCase());
+let hits=[],n=0;
+function more(){
+ for(let r of hits.slice(n,n+60)){
+  let [vs,line,id,title,k,name,q,store,off,raw,asm]=r,mod=k==='Module',d=add(main,'details',''),s=add(d,'summary',name||title||'(空标题)');
+  add(s,'small',[vs,k,mod?q:id,k==='Form'?'':title,off?'Store '+store+' / '+off:'','L'+line].filter(Boolean).join('   ·   '));
+  add(d,'pre',raw);
+  if(mod)add(d,'a','模块清单').href='308-reference.tsv';
+  else for(let v of vs.split(','))add(d,'a',v+' IFR · L'+line).href='Setup-'+v+'-IFR.txt#L'+line;
+ }
+ n=main.childElementCount;el('next').hidden=n>=hits.length;
+ el('status').textContent='共 '+hits.length+' 条 · 已显示 '+n+' 条'
+}
+function filter(){
+ let words=input.value.trim().toLowerCase().split(/\s+/),k=kind.value;
+ hits=rows.filter((r,i)=>r[0].includes(ver.value)&&(!k||r[4]===k||k==='Q'&&!['Form','Module'].includes(r[4]))&&words.every(w=>keys[i].includes(w)));
+ main.replaceChildren();n=0;more()
+}
+for(let s of ['Overclocking Lock','Core Voltage Offset','PL1','TCC','DPTF','NvramPei']){
+ let b=add(el('chips'),'button',s);b.style.margin='3px';b.onclick=()=>{input.value=s;kind.value='';ver.value=s==='NvramPei'?'308':'';filter()}
+}
+input.oninput=ver.onchange=kind.onchange=filter;el('next').onclick=more;filter()
+</script></html>
