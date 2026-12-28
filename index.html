@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>GX502GW · UEFI Undervolt</title>
+<style>
+*{box-sizing:border-box}
+:root{--red:#ff4255;--muted:#a5a7b1;--line:#303035;--ink:#f5f5f6;--mono:Consolas,monospace}
+body{margin:0;background:#0c0c0f;color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",Meiryo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1200px,89%);margin:auto}a,button{color:inherit;text-decoration:none;transition:background .15s,color .15s;border:none;cursor:pointer}button{font:inherit;background:none;padding:0}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #ff7784;outline-offset:4px}
+.top{border-bottom:1px solid var(--line);background:#0c0c0fea}
+.top>.wrap,.brand,.langs,nav,.links,.row,.foot{display:flex;align-items:center}
+.top>.wrap{height:76px;gap:6%}.brand{gap:12px;font:800 italic 22px Arial;letter-spacing:-.5px}.brand svg{width:37px}
+nav{gap:30px;font-size:14px;color:var(--muted)}nav a:hover,.foot a:hover,.links a:hover,summary:hover{color:var(--red)}
+.langs{margin-left:auto;gap:4px}.langs button{font-size:13px;font-weight:600;padding:7px 12px;color:#b7b7bf;border-radius:5px}
+.langs button[aria-pressed=true]{background:#2a2a30;color:white}.langs button:hover{color:white;background:#232329}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before,.hero:after{position:absolute;content:"";inset:0;z-index:-1;pointer-events:none}
+.hero:before{background:radial-gradient(ellipse 44% 53% at 77% 46%,#67162542,transparent),radial-gradient(ellipse 60% 80% at 75% 50%,#1a191f,transparent)}
+.hero:after{background-image:radial-gradient(#fff2 1px,transparent 1px);background-size:19px 19px;mask-image:radial-gradient(ellipse 43% 63% at 78% 48%,#000,transparent)}
+.hero .wrap{display:grid;grid-template-columns:44% 56%;position:relative;align-items:center;padding:44px 0 27px}
+.kicker{display:flex;align-items:center;gap:12px;font:600 13px var(--mono);color:#c3c4cc;letter-spacing:1.2px}
+.kicker:before{content:"";height:2px;width:29px;background:var(--red)}
+h1{font:800 clamp(46px,6.35vw,88px)/1.08 Arial,sans-serif;margin:23px 0 24px;letter-spacing:-.062em}
+h1 span{display:block;letter-spacing:-.04em;font-size:.548em;color:#c1c1ca;font-weight:400;margin-top:5px}
+.intro{max-width:462px;color:#b7b7c2;font-size:17px;line-height:1.85;margin:0;text-wrap:pretty}
+.links{gap:26px;margin-top:29px;font-size:15px;font-weight:600;flex-wrap:wrap}
+.primary{background:#dc2037;padding:13px 21px;border-radius:6px;color:#fff;display:flex;align-items:center;gap:20px}
+.primary:hover{background:#d8263c;color:#fff!important}
+.links a{display:flex;align-items:center;gap:10px}
+.machine{position:relative;min-width:0}.machine svg{display:block;width:104%;margin-left:-1%;filter:drop-shadow(0 20px 21px #0005)}
+.sim{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0 23px}
+.row{align-items:center;justify-content:space-between;gap:30px}
+.row>div:first-child{min-width:23%}
+h2,h3,p{margin:0}h2{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;font-weight:600}
+h3{font-size:19px;font-weight:600}
+small,.small{font-size:14px;color:var(--muted)}
+.options{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1}
+.options button{text-align:left;background:#17171b;padding:13px 18px;border-radius:6px;border:1px solid #2f2f35;position:relative}
+.options button:hover{background:#202025}
+.options button[aria-pressed=true]{background:#291519;border-color:var(--red)}
+.options button[aria-pressed=true]:after{content:"";position:absolute;right:14px;top:17px;height:7px;width:7px;background:var(--red);border-radius:50%}
+.options button span{color:#b6b6be;font-size:13px;display:block}
+.options button[aria-pressed=true] span{color:#ff7986}
+.options strong{display:block;font:500 22px/1.4 var(--mono);letter-spacing:-.04em}
+.options i{font:13px var(--mono);color:#b6b6c0}
+.warn{display:flex;align-items:flex-start;margin:28px 0 10px;gap:14px;color:#c7c7ce;font-size:15px}
+.warn svg{margin-top:3px;flex:none}.warn a,.data a{color:#fafafd;border-bottom:1px solid #777;margin-left:.45em}
+.data{padding:48px 0 54px}.data .small{max-width:780px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:25px 0 16px}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:14px 0 14px 12px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th{font-weight:500;font-size:14px;color:var(--muted)}td{font:20px var(--mono)}tbody tr:last-child td:first-child{color:#ff6373}
+.guide{display:grid;grid-template-columns:32% 1fr;gap:7%;border-top:1px solid var(--line);padding:50px 0 65px}
+details{border-bottom:1px solid var(--line)}summary{padding:16px 0;list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--red);font-size:21px}details[open] summary:after{content:"−"}
+details p{color:#b6b6be;margin:0 22px 15px 0;line-height:1.8}details a{color:#ff7480;font-size:14px;display:inline-block;margin:0 0 20px}
+footer{border-top:1px solid var(--line)}.foot{padding:26px 0;gap:21px;font-size:13px;color:var(--muted)}.foot span{margin-right:auto}
+@media(max-width:1000px){.hero .wrap{padding:48px 0;grid-template-columns:46% 54%}.intro{font-size:15px}.row{display:block}.options{margin-top:16px}.links{gap:16px}.links a{font-size:14px}.primary{padding:11px 15px}.guide{grid-template-columns:1fr;gap:12px}.top>.wrap{gap:4%}nav{gap:17px}}
+@media(max-width:760px){.top>.wrap{height:63px}nav{display:none}.brand{gap:7px;font-size:18px}.brand svg{width:28px}.langs button{padding:6px 8px}.hero .wrap{display:block;padding:35px 0 6px}.hero:after{mask-image:radial-gradient(ellipse 60% 38% at 58% 77%,black,transparent)}h1{font-size:clamp(42px,12vw,67px);margin:18px 0}.intro{max-width:none}.machine{max-width:490px;margin:20px auto 0}.machine svg{width:100%;margin:0}.kicker{font-size:11px}.links{margin-top:20px}.sim{padding:19px 0}.options{grid-template-columns:repeat(2,1fr);gap:9px}.options button{padding:10px 13px}.options strong{font-size:19px}.warn{font-size:14px}.data{padding:32px 0}.guide{padding:30px 0}.foot{flex-wrap:wrap;gap:12px}.foot span{width:100%}table,tbody,thead,tr{display:block}tr{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr 1fr}th,td{display:flex;align-items:end;justify-content:end;font-size:12px;padding:10px 1px;line-height:1.4;overflow-wrap:anywhere}td{display:block;font-size:13px}th:first-child{justify-content:start}td span{display:block;color:var(--muted);font-size:11px}.small,small{font-size:13px}}
+</style>
+<header class="top"><div class="wrap">
+<div class="brand"><svg viewBox="0 0 45 28" aria-hidden="true"><path d="M12 1h32l-6 6H6zM5 10h22L9 27H0zm27 0h7L22 27h-7z" fill="#ff394c"/></svg>GXBOOT</div>
+<nav><a href="#preview" data-k="preview"></a><a href="#data" data-k="results"></a><a href="#guide" data-k="guide"></a></nav>
+<div class="langs"><button lang="en" data-l="en">English</button><button lang="zh-Hans" data-l="zh">中文</button><button lang="ja" data-l="ja">日本語</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<div class="kicker">BIOS 308 &nbsp; / &nbsp; INTEL CORE i7-9750H</div>
+<h1>GX502GW<span>UEFI Undervolt</span></h1>
+<p class="intro" data-k="intro"></p>
+<div class="links"><a id="readme" class="primary"><span data-k="readme"></span><span aria-hidden="true">↗</span></a>
+<a id="repo"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>GitHub</a></div>
+</div>
+<div class="machine"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 585" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#80858d"/><stop offset=".27" stop-color="#28282e"/><stop offset=".8" stop-color="#101013"/><stop offset="1" stop-color="#696970"/></linearGradient>
+<linearGradient id="deck" x2=".83" y2=".9"><stop stop-color="#08080b"/><stop offset=".46" stop-color="#2c2c30"/><stop offset=".8" stop-color="#161618"/><stop offset="1" stop-color="#36363c"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#747479"/><stop offset=".17" stop-color="#26262b"/><stop offset=".68" stop-color="#101014"/><stop offset=".94" stop-color="#08080b"/><stop offset="1" stop-color="#6f6d77"/></linearGradient>
+<linearGradient id="keys" x2=".15" y2="1"><stop stop-color="#ff7582"/><stop offset=".55" stop-color="#ce192c"/><stop offset="1" stop-color="#6e0b20"/></linearGradient>
+<linearGradient id="panel" x2="1" y2="1"><stop stop-color="#19191e"/><stop offset=".45" stop-color="#0a0a0d"/><stop offset="1" stop-color="#121216"/></linearGradient>
+<radialGradient id="under"><stop stop-color="#ad0021" stop-opacity=".5"/><stop offset="1" stop-color="#a0001b" stop-opacity="0"/></radialGradient>
+<radialGradient id="shade"><stop stop-color="black"/><stop offset="1" stop-color="black" stop-opacity="0"/></radialGradient>
+<pattern id="grill" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#020204"/></pattern>
+<pattern id="keyboard" width="34" height="25" patternUnits="userSpaceOnUse">
+<rect x="1" y="1" width="31" height="22" rx="2.5" fill="#0c0c10" stroke="url(#keys)" stroke-width="1.1"/>
+<path d="M14 10h5v4h-5z" stroke="#f64b5a" stroke-width="1.15"/></pattern>
+</defs>
+<ellipse cx="421" cy="502" rx="396" ry="76" fill="url(#shade)"/>
+<ellipse cx="449" cy="478" rx="355" ry="102" fill="url(#under)"/>
+<g transform="matrix(1 .098 -.192 1 132 18)">
+<rect x="-4" y="1" width="593" height="365" rx="11" fill="#09090b" stroke="#333339" stroke-width="2"/>
+<rect width="590" height="363" rx="9" fill="#0b0b0d" stroke="url(#bevel)" stroke-width="3"/>
+<rect x="10" y="10" width="570" height="320" rx="2" fill="url(#panel)" stroke="#2d2b32"/>
+<path fill="#ff364a" d="M39 36h24l-5 5H34zm-7 8h16L33 58h-8zm20 0h7L48 55h-7z"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#f5f5f7">
+<text x="73" y="52" font-size="14" font-weight="700" letter-spacing="2">GX502GW</text>
+<text x="545" y="52" font-family="monospace" text-anchor="end" fill="#a09ea6" font-size="13">BIOS 308</text>
+<path d="M34 75H550M34 266H550" stroke="#343238"/>
+<text x="34" y="127" font-size="13" font-weight="600" fill="#ff5262" letter-spacing="1.8">CORE + CACHE</text>
+<text id="voltage" x="31" y="192" font-size="59" letter-spacing="-2.8" font-weight="400">−49.80</text>
+<text x="223" y="190" font-size="20" fill="#b2b1ba">mV</text><path fill="none" d="M36 232 L36 232.0 L41 232.0 L46 232.0 L51 232.0 L56 231.0 L61 230.0 L66 228.0 L71 227.0 L76 225.0 L81 223.0 L86 221.0 L91 220.0 L96 218.0 L101 217.0 L106 216.0 L111 215.0 L116 215.0 L121 215.0 L126 216.0 L131 217.0 L136 219.0 L141 220.0 L146 222.0 L151 224.0 L156 226.0 L161 228.0 L166 229.0 L171 230.0 L176 231.0 L181 232.0 L186 232.0 L191 232.0 L196 232.0 L201 231.0 L206 231.0 L211 231.0 L216 230.0 L221 230.0 L226 230.0 L231 231.0 L236 231.0 L241 231.0 L246 232.0 L251 232.0 L256 232.0 L261 232.0" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 232.9 L41 232.9 L46 232.9 L51 232.9 L56 231.9 L61 230.9 L66 228.9 L71 227.9 L76 225.9 L81 223.9 L86 221.9 L91 220.9 L96 218.9 L101 217.9 L106 217.9 L111 217.9 L116 217.9 L121 217.9 L126 218.9 L131 220.9 L136 221.9 L141 223.9 L146 225.9 L151 226.9 L156 228.9 L161 229.9 L166 230.9 L171 231.9 L176 232.9 L181 232.9 L186 232.9 L191 231.9 L196 231.9 L201 231.9 L206 230.9 L211 230.9 L216 230.9 L221 230.9 L226 230.9 L231 230.9 L236 231.9 L241 231.9 L246 232.9 L251 232.9 L256 232.9 L261 232.9" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 233.8 L41 233.8 L46 233.8 L51 232.8 L56 232.8 L61 230.8 L66 229.8 L71 228.8 L76 226.8 L81 224.8 L86 223.8 L91 221.8 L96 220.8 L101 220.8 L106 219.8 L111 219.8 L116 220.8 L121 221.8 L126 222.8 L131 223.8 L136 225.8 L141 226.8 L146 228.8 L151 229.8 L156 231.8 L161 232.8 L166 232.8 L171 233.8 L176 233.8 L181 232.8 L186 232.8 L191 232.8 L196 231.8 L201 231.8 L206 230.8 L211 230.8 L216 230.8 L221 230.8 L226 230.8 L231 231.8 L236 231.8 L241 232.8 L246 233.8 L251 233.8 L256 233.8 L261 233.8" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 234.7 L41 234.7 L46 234.7 L51 233.7 L56 233.7 L61 231.7 L66 230.7 L71 229.7 L76 227.7 L81 226.7 L86 224.7 L91 223.7 L96 222.7 L101 222.7 L106 222.7 L111 222.7 L116 223.7 L121 224.7 L126 225.7 L131 226.7 L136 228.7 L141 229.7 L146 231.7 L151 232.7 L156 233.7 L161 233.7 L166 234.7 L171 234.7 L176 233.7 L181 233.7 L186 232.7 L191 232.7 L196 231.7 L201 230.7 L206 230.7 L211 230.7 L216 230.7 L221 230.7 L226 231.7 L231 231.7 L236 232.7 L241 233.7 L246 233.7 L251 234.7 L256 234.7 L261 234.7" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 235.6 L41 235.6 L46 235.6 L51 234.6 L56 233.6 L61 232.6 L66 231.6 L71 230.6 L76 228.6 L81 227.6 L86 226.6 L91 225.6 L96 225.6 L101 224.6 L106 225.6 L111 225.6 L116 226.6 L121 227.6 L126 228.6 L131 230.6 L136 231.6 L141 232.6 L146 233.6 L151 234.6 L156 234.6 L161 235.6 L166 234.6 L171 234.6 L176 233.6 L181 233.6 L186 232.6 L191 231.6 L196 231.6 L201 230.6 L206 230.6 L211 230.6 L216 230.6 L221 230.6 L226 231.6 L231 232.6 L236 233.6 L241 234.6 L246 234.6 L251 235.6 L256 235.6 L261 235.6" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 236.5 L41 236.5 L46 236.5 L51 235.5 L56 234.5 L61 233.5 L66 232.5 L71 231.5 L76 230.5 L81 229.5 L86 228.5 L91 227.5 L96 227.5 L101 227.5 L106 227.5 L111 228.5 L116 229.5 L121 230.5 L126 231.5 L131 232.5 L136 233.5 L141 234.5 L146 235.5 L151 235.5 L156 236.5 L161 235.5 L166 235.5 L171 234.5 L176 233.5 L181 232.5 L186 231.5 L191 231.5 L196 230.5 L201 230.5 L206 230.5 L211 230.5 L216 230.5 L221 231.5 L226 232.5 L231 233.5 L236 234.5 L241 235.5 L246 235.5 L251 236.5 L256 236.5 L261 236.5" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 237.4 L41 237.4 L46 237.4 L51 236.4 L56 235.4 L61 234.4 L66 233.4 L71 232.4 L76 231.4 L81 230.4 L86 230.4 L91 229.4 L96 229.4 L101 230.4 L106 230.4 L111 231.4 L116 232.4 L121 233.4 L126 234.4 L131 235.4 L136 236.4 L141 236.4 L146 236.4 L151 236.4 L156 236.4 L161 236.4 L166 235.4 L171 234.4 L176 233.4 L181 232.4 L186 231.4 L191 230.4 L196 229.4 L201 229.4 L206 229.4 L211 230.4 L216 230.4 L221 231.4 L226 232.4 L231 233.4 L236 234.4 L241 235.4 L246 236.4 L251 237.4 L256 237.4 L261 237.4" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 238.3 L41 238.3 L46 238.3 L51 237.3 L56 237.3 L61 236.3 L66 235.3 L71 234.3 L76 233.3 L81 232.3 L86 232.3 L91 232.3 L96 232.3 L101 232.3 L106 233.3 L111 234.3 L116 234.3 L121 235.3 L126 236.3 L131 237.3 L136 237.3 L141 238.3 L146 237.3 L151 237.3 L156 236.3 L161 235.3 L166 234.3 L171 233.3 L176 232.3 L181 231.3 L186 230.3 L191 229.3 L196 229.3 L201 229.3 L206 229.3 L211 230.3 L216 231.3 L221 232.3 L226 233.3 L231 234.3 L236 235.3 L241 236.3 L246 237.3 L251 238.3 L256 238.3 L261 238.3" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 239.2 L41 239.2 L46 239.2 L51 238.2 L56 238.2 L61 237.2 L66 236.2 L71 235.2 L76 235.2 L81 234.2 L86 234.2 L91 234.2 L96 234.2 L101 235.2 L106 235.2 L111 236.2 L116 237.2 L121 237.2 L126 238.2 L131 238.2 L136 239.2 L141 238.2 L146 238.2 L151 237.2 L156 236.2 L161 235.2 L166 233.2 L171 232.2 L176 231.2 L181 230.2 L186 229.2 L191 228.2 L196 228.2 L201 228.2 L206 229.2 L211 230.2 L216 231.2 L221 232.2 L226 234.2 L231 235.2 L236 236.2 L241 237.2 L246 238.2 L251 239.2 L256 239.2 L261 239.2" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 240.1 L41 240.1 L46 240.1 L51 239.1 L56 239.1 L61 238.1 L66 237.1 L71 237.1 L76 236.1 L81 236.1 L86 236.1 L91 236.1 L96 236.1 L101 237.1 L106 238.1 L111 238.1 L116 239.1 L121 239.1 L126 240.1 L131 240.1 L136 239.1 L141 239.1 L146 238.1 L151 237.1 L156 235.1 L161 234.1 L166 232.1 L171 231.1 L176 230.1 L181 229.1 L186 228.1 L191 228.1 L196 228.1 L201 228.1 L206 229.1 L211 230.1 L216 232.1 L221 233.1 L226 235.1 L231 236.1 L236 237.1 L241 239.1 L246 239.1 L251 240.1 L256 240.1 L261 240.1" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><path fill="none" d="M36 232 L36 241.0 L41 241.0 L46 241.0 L51 241.0 L56 240.0 L61 239.0 L66 239.0 L71 238.0 L76 238.0 L81 238.0 L86 238.0 L91 238.0 L96 239.0 L101 239.0 L106 240.0 L111 240.0 L116 240.0 L121 241.0 L126 241.0 L131 240.0 L136 239.0 L141 238.0 L146 237.0 L151 236.0 L156 234.0 L161 233.0 L166 231.0 L171 230.0 L176 228.0 L181 228.0 L186 227.0 L191 227.0 L196 228.0 L201 228.0 L206 229.0 L211 231.0 L216 232.0 L221 234.0 L226 236.0 L231 237.0 L236 238.0 L241 240.0 L246 240.0 L251 241.0 L256 241.0 L261 241.0" stroke="#ff3349" stroke-opacity=".62" stroke-width=".75"/><g transform="translate(294 92)">
+<g id="active0" opacity="0"><rect width="258" height="36" rx="3" fill="#34141c"/><rect width="3" height="36" fill="#ff3046"/></g>
+<text x="17" y="23" font-size="13" font-family="monospace" fill="#aaa8b3">00</text><text id="slot0" x="55" y="24" font-size="16">Stock</text>
+<text x="241" y="24" font-size="15" text-anchor="end">0.00 mV</text></g><g transform="translate(294 133)">
+<g id="active1" opacity="0"><rect width="258" height="36" rx="3" fill="#34141c"/><rect width="3" height="36" fill="#ff3046"/></g>
+<text x="17" y="23" font-size="13" font-family="monospace" fill="#aaa8b3">01</text><text id="slot1" x="55" y="24" font-size="16">Light</text>
+<text x="241" y="24" font-size="15" text-anchor="end">−30.27 mV</text></g><g transform="translate(294 174)">
+<g id="active2" opacity="1"><rect width="258" height="36" rx="3" fill="#34141c"/><rect width="3" height="36" fill="#ff3046"/></g>
+<text x="17" y="23" font-size="13" font-family="monospace" fill="#aaa8b3">02</text><text id="slot2" x="55" y="24" font-size="16">Daily</text>
+<text x="241" y="24" font-size="15" text-anchor="end">−49.80 mV</text></g><g transform="translate(294 215)">
+<g id="active3" opacity="0"><rect width="258" height="36" rx="3" fill="#34141c"/><rect width="3" height="36" fill="#ff3046"/></g>
+<text x="17" y="23" font-size="13" font-family="monospace" fill="#aaa8b3">03</text><text id="slot3" x="55" y="24" font-size="16">Deep</text>
+<text x="241" y="24" font-size="15" text-anchor="end">−59.57 mV</text></g><text id="hint" x="35" y="302" font-size="13" fill="#b6b5be">↑ ↓  Select     Enter  Boot     0  Stock</text>
+<text x="550" y="302" font-size="13" text-anchor="end" fill="#b6b5be">Windows 11</text>
+<text x="295" y="350" font-size="8" text-anchor="middle" fill="#77777b" letter-spacing="4">ZEPHYRUS</text></g></g>
+<path d="M65 374l591 58 137 84-5 10-20 8L184 477 52 386z" fill="#0b0b10" stroke="#56565d"/>
+<path d="M52 379l136 89 605 48-5 12-13 5-585-53-137-93z" fill="url(#edge)"/>
+<g transform="matrix(1 .098 .94 .538 52 379)">
+<rect width="606" height="148" rx="7" fill="url(#deck)" stroke="#56565d"/>
+<rect x="10" y="4" width="584" height="15" fill="url(#grill)"/>
+<rect x="45" y="1" width="90" height="9" fill="url(#edge)"/><rect x="476" y="1" width="90" height="9" fill="url(#edge)"/>
+<rect x="45" y="21" width="510" height="92" rx="5" fill="#07070a"/>
+<g transform="translate(46 23) scale(.99 .583)"><rect width="510" height="150" fill="url(#keyboard)"/>
+<rect x="137" y="126" width="200" height="22" rx="2" fill="#100f14" stroke="#c61830"/>
+<rect x="443" y="76" width="64" height="22" rx="2" fill="#100f14" stroke="#d8273b"/>
+<path d="M480 83v6h-12" stroke="#ed4155" stroke-width="2"/></g>
+<rect x="223" y="116" width="158" height="28" rx="2" fill="#17171b" stroke="#48484e"/>
+<rect x="15" y="30" width="18" height="73" fill="url(#grill)"/><rect x="569" y="30" width="18" height="73" fill="url(#grill)"/>
+<path d="M13 146H593" stroke="#7e7c83" stroke-width="1.1"/></g>
+<path d="M195 470L772 527" stroke="#86848c" stroke-width="1"/>
+<path d="M74 397l18 12m6 4 18 12m9 6 12 8" stroke="black" stroke-width="4"/>
+</svg></div>
+</div></section>
+<div class="wrap">
+<section class="sim" id="preview">
+<div class="row"><div><h3 data-k="preview"></h3><small data-k="sim"></small></div>
+<div class="options" role="group" aria-label="mV"></div></div></section>
+<p class="warn"><svg width="20" height="20" viewBox="0 0 24 24" stroke="#ff5061" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M12 2 1 21H23Z" stroke-linejoin="round"/><path d="M12 8v6m0 2v2"/></svg><span><span data-k="warn"></span><a href="https://www.asus.com/support/faq/1008859/">ASUS ↗</a></span></p>
+<section class="data" id="data"><div class="kicker">CINEBENCH 2026 &nbsp; / &nbsp; TURBO</div>
+<h2 data-k="results"></h2>
+<table><thead><tr id="heads"></tr></thead><tbody id="measures"></tbody></table>
+<p class="small" data-k="method"></p>
+<p class="small"><span data-k="turbo"></span><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/task-manager-shows-incorrect-cpu-speed">Microsoft ↗</a></p></section>
+<section class="guide" id="guide"><h2 data-k="guide"></h2><div id="topics"></div></section>
+</div></main>
+<footer><div class="wrap foot"><span>GXBoot 1.5.2 &nbsp; · &nbsp; GX502GW.308</span><a id="download" data-k="download"></a><a id="issue" data-k="issue"></a><a id="license">MIT</a></div></footer>
+<script>
+const github='https://github.com/qgli/GX502GW-308-UEFI-Undervolt';
+const dictionary={"zh": {"intro": "在 Windows 启动前调整 CPU 核心和缓存的电压偏移。无需 Intel XTU，WSL2、Hyper-V 和 VT-d 可保持启用。", "readme": "使用说明", "preview": "档位预览", "sim": "点选档位查看示意，不会改动电脑。", "slots": ["原压", "轻度", "日常", "深度"], "hint": "↑ ↓  选择      Enter  启动      0  原压", "warn": "仅支持 GX502GW.308。升级到 310 或 312 后可能无法降回 308。旧固件可能缺少安全更新，请勿强制降级。", "results": "实测结果", "heads": ["电压偏移", "有效频率", "封装功耗", "封装温度", "多核得分"], "method": "同一台 i7-9750H 笔记本，原压两轮取平均，降压一轮。每轮取同一时间段的 339 个 HWiNFO 样本。−49.80 mV 为开发机日常设置，其他机器的稳定范围可能不同。", "turbo": "启用 Hyper-V 时，任务管理器可能漏报睿频。请用 HWiNFO 或性能监视器核对。", "guide": "使用说明", "download": "下载源码", "issue": "反馈问题", "faq": [["我的机器可以用吗？", "先确认主板为 GX502GW，BIOS 为 308，处理器为 i7-9750H。当前只支持内置 NVMe 上的特定 EFI 分区布局。用只读脚本检查，不要为了适配而分区或刷机。", "查看检查脚本"], ["需要哪些组件？", "提供源码和独立只读检测工具的构建方法。原版 308 从微软下载，用于提取启动图。实际启动程序需要绑定自己的系统分区和 Windows 引导器。", "获取原版 308 和构建工具"], ["如何恢复原压？", "开机菜单出现后，10 秒内按 0，再按 Enter 保存。若出现红色停止警告，请完全关机后再开机。始终保留独立的 Windows Boot Manager。", "构建和恢复指南"], ["怎样搜索 BIOS 菜单？", "在项目目录运行 make research，然后打开 analysis/index.html。索引在本机生成，可按英文名称、偏移量或 GUID 搜索。", "固件研究说明"]]}, "en": {"intro": "Set a CPU core and cache voltage offset before Windows starts. Intel XTU is not required. WSL2, Hyper-V and VT-d can stay enabled.", "readme": "Read the guide", "preview": "Profile preview", "sim": "Select a setting to preview it here only.", "slots": ["Stock", "Light", "Daily", "Deep"], "hint": "↑ ↓  Select     Enter  Boot     0  Stock", "warn": "GX502GW.308 only. Updating to 310 or 312 may prevent a return to 308. Older firmware can lack security fixes. Never force a downgrade.", "results": "Test results", "heads": ["Offset", "Effective clock", "Package power", "Package temp.", "Multi-core"], "method": "One i7-9750H laptop, two stock runs averaged and one offset run. Each run used 339 HWiNFO samples over the same interval. The reference laptop runs at −49.80 mV daily. Stable offsets vary by CPU.", "turbo": "With Hyper-V enabled, Task Manager may miss Turbo Boost. Check HWiNFO or Performance Monitor.", "guide": "User guide", "download": "Source ZIP", "issue": "Report an issue", "faq": [["Is my laptop supported?", "Check for a GX502GW board, BIOS 308 and an i7-9750H. Only one internal NVMe EFI partition layout is supported. Use the read-only check. Do not repartition or flash your machine to fit.", "Check compatibility"], ["What do I need to build it?", "The repository includes source for the menu and a read-only probe. The original 308 package from Microsoft supplies the boot art. A personal build checks your own system partition and Windows loader.", "Get 308 and build tools"], ["How do I return to stock?", "Press 0 then Enter during the 10-second countdown. If you see a red stop warning, power off completely before restarting. Keep the original Windows Boot Manager available independently.", "Build and recovery notes"], ["How can I browse the BIOS menus?", "Run make research from the repository and open analysis/index.html. Search the locally generated index by name, offset or GUID.", "Research notes"]]}, "ja": {"intro": "Windows の起動前に CPU コアとキャッシュの電圧を調整します。Intel XTU は不要で、WSL2、Hyper-V、VT-d は有効のまま使えます。", "readme": "使い方を見る", "preview": "設定のプレビュー", "sim": "表示のみで、実機の設定は変わりません。", "slots": ["定格", "軽め", "常用", "最大"], "hint": "↑ ↓  選択     Enter  起動     0  定格", "warn": "GX502GW.308 専用です。310 や 312 への更新後は 308 に戻せない可能性があります。旧版には未適用のセキュリティ修正があります。強制的な書き戻しは避けてください。", "results": "実測結果", "heads": ["オフセット", "実効クロック", "CPU 電力", "CPU 温度", "スコア"], "method": "同じ i7-9750H 搭載機で、定格は 2 回の平均、低電圧時は 1 回の結果です。各回で同じ時間帯に HWiNFO の 339 サンプルを取得しました。開発機の常用値は −49.80 mV ですが、安定する範囲には個体差があります。", "turbo": "Hyper-V が有効な場合、タスク マネージャーがターボ動作を反映しないことがあります。HWiNFO などで確認してください。", "guide": "使い方", "download": "ソース ZIP", "issue": "問題を報告", "faq": [["対応機種の確認方法は？", "基板が GX502GW、BIOS が 308、CPU が i7-9750H であることを確認します。内蔵 NVMe の特定の構成にのみ対応します。読み取り専用の確認ツールを使用し、導入のためにパーティションや BIOS を変更しないでください。", "確認スクリプト"], ["必要なものは？", "メニューと読み取り専用ツールのソースを提供しています。起動画像は Microsoft が配布する純正 308 から取得します。実機用には、ご自身のシステムパーティションと Windows 起動ファイルが必要です。", "純正 308 とツール"], ["定格に戻すには？", "起動時の 10 秒間に 0、Enter の順に押します。赤い警告で停止した場合は一度完全に電源を切ってください。標準の Windows Boot Manager から起動できる状態を保ってください。", "ビルドと復旧"], ["BIOS のメニューを検索するには？", "プロジェクトで make research を実行し、analysis/index.html を開きます。英語名、オフセット、GUID で検索できます。", "解析資料"]]}};
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s);
+const opts=['0.00','−30.27','−49.80','−59.57'];
+let selected=2;
+function select(i){
+ selected=i;
+ $('#voltage').textContent=opts[i];
+ all('.options button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i));$('#active'+j).setAttribute('opacity',j===i?1:0)});
+}
+opts.forEach((v,i)=>{
+ const b=document.createElement('button');
+ b.innerHTML='<span></span><strong>'+v+' <i>mV</i></strong>';
+ b.onclick=()=>select(i);
+ b.onkeydown=e=>{
+  if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  select(Math.max(0,Math.min(3,i+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1))));
+  all('.options button')[selected].focus();
+ };
+ $('.options').append(b)
+});
+$('#repo').href=github;$('#download').href=github+'/archive/refs/heads/main.zip';$('#issue').href=github+'/issues';$('#license').href=github+'/blob/main/LICENSE';
+const filenames=['tools/Inspect-Target.ps1','docs/DOWNLOADS.md','docs/BUILD.md','analysis/README.md'];
+filenames.forEach((f,i)=>{
+ const details=document.createElement('details');details.open=i===0;
+ details.innerHTML='<summary></summary><p></p><a href="'+github+'/blob/main/'+f+'"></a>';$('#topics').append(details)
+});
+const units=['mV','MHz','W','°C',''];
+$('#measures').innerHTML=[['0','3,646','65.52','79.52','1,755'],['−49.80','3,768','64.14','79.35','1,766']].map(r=>'<tr>'+r.map((n,i)=>'<td>'+n+' <span>'+units[i]+'</span></td>').join('')+'</tr>').join('');
+function render(lang){
+ const d=dictionary[lang];
+ document.documentElement.lang=lang==='zh'?'zh-Hans':lang;
+ all('[data-k]').forEach(el=>el.textContent=d[el.dataset.k]);
+ all('[data-l]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.l===lang)));
+ all('.options button span').forEach((el,i)=>{el.textContent='0'+i+'   '+d.slots[i];$('#slot'+i).textContent=d.slots[i]});
+ $('#readme').href=github+'/blob/main/README'+(lang==='zh'?'':'.'+lang)+'.md';
+ $('#hint').textContent=d.hint;
+ $('#heads').innerHTML=d.heads.map(t=>'<th scope="col">'+t+'</th>').join('');
+ all('details').forEach((el,i)=>{el.querySelector('summary').textContent=d.faq[i][0];el.querySelector('p').textContent=d.faq[i][1];el.querySelector('a').textContent=d.faq[i][2]+' ↗'});
+ select(selected)
+}
+function preferred(){
+ let choice=new URL(location.href).searchParams.get('lang');
+ try{choice=choice||localStorage.getItem('gx.lang')}catch{}
+ return ['en','zh','ja'].includes(choice)?choice:/^zh/i.test(navigator.language)?'zh':/^ja/i.test(navigator.language)?'ja':'en'
+}
+all('[data-l]').forEach(b=>b.onclick=()=>{
+ const l=b.dataset.l;
+ render(l);
+ try{localStorage.setItem('gx.lang',l);const u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u)}catch{}
+});
+render(preferred());
+</script>
+</html>
